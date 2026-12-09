@@ -1,0 +1,646 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\arabic{equation}}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{titling}
+
+\hypersetup{hidelinks}
+
+% 圖表題在圖表下方；控制图/表与正文、小节标题之间的垂直间距
+\setlength{\floatsep}{8pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{0pt}
+\captionsetup[figure]{position=bottom,labelfont=bf,textfont=normalfont,skip=6pt}
+\captionsetup[table]{position=bottom,labelfont=bf,textfont=normalfont,skip=6pt}
+\AtBeginDocument{%
+  \setlength{\cftfignumwidth}{4.0em}%
+  \setlength{\cfttabnumwidth}{4.0em}%
+  \renewcommand{\cftfigpresnum}{Figure~}%
+  \renewcommand{\cftfigaftersnum}{:\quad}%
+  \renewcommand{\cfttabpresnum}{Table~}%
+  \renewcommand{\cfttabaftersnum}{:\quad}%
+}
+
+% ==================== 頁面設置 ====================
+\geometry{
+    top=2.54cm,
+    bottom=2.54cm,
+    left=3.18cm,
+    right=3.18cm
+}
+
+% ==================== 目錄設置 ====================
+\renewcommand{\contentsname}{} % 移除默認標題
+\renewcommand{\listfigurename}{} % 使用自定義標題
+\renewcommand{\listtablename}{}
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftdotsep}{1}
+\setcounter{tocdepth}{3}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecnumwidth}{3.2em}
+\setlength{\cftsubsecnumwidth}{4.0em}
+\setlength{\cftsubsubsecnumwidth}{4.8em}
+\setlength{\cftbeforesecskip}{2pt}
+
+% ==================== 行距與縮進 ====================
+\linespread{1.5}\selectfont
+\setlength{\parindent}{2em}
+
+% ==================== 章節標題格式 ====================
+\titleformat{\section}
+  {\normalfont\fontsize{16pt}{24pt}\bfseries\centering}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{14pt}{21pt}\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{14pt}{21pt}\itshape}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 2pt minus 2pt}
+
+% ==================== 頁眉頁腳設置 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+% ==================== 自定義命令 ====================
+\newcommand{\addemptytocentry}[1]{
+  \addcontentsline{toc}{section}{#1}
+}
+
+\begin{document}
+
+% ==================== 封面頁 ====================
+\begin{titlepage}
+    \centering
+    \includegraphics[width=1.26in,height=1.26in]{mustpicture.jpg}
+    \vspace{1cm}
+
+    {\fontsize{22pt}{33pt}\selectfont\textbf{Fragment Archive}}
+
+    \vspace{0.5cm}
+
+    {\fontsize{18pt}{27pt}\selectfont\textbf{CS374 Network Programming}}
+
+    \vspace{1\baselineskip}
+
+    \begingroup
+    \fontsize{16pt}{24pt}\selectfont
+    (D2)\par
+    Liu Yukun 1230019503\par
+    Wang Aoran 1230015745\par
+    Peng Cheng 1230016859\par
+    Chen Lingyu 1230019420\par
+    A report submitted to fulfil requirements for Course CS374\par
+    \endgroup
+
+    \vspace{3\baselineskip}
+
+    \begingroup
+    \fontsize{16pt}{24pt}\selectfont
+    School of Computer Science and Engineering\par
+    \vspace{1\baselineskip}
+    Macau University of Science and Technology
+    \endgroup
+
+\end{titlepage}
+\clearpage
+\pagenumbering{Roman} % 封面之後至圖表目錄結束，使用大寫羅馬數字頁碼
+\newpage
+
+% ==================== 日期 ====================
+\begin{center}
+    {\fontsize{11pt}{16.5pt}\selectfont May 15, 2026}
+\end{center}
+
+% ==================== 目錄頁 ====================
+\thispagestyle{empty}
+\begin{center}
+    {\fontsize{16pt}{24pt}\selectfont\textbf{TABLE OF CONTENTS}}
+\end{center}
+
+\begingroup
+\fontsize{11pt}{16.5pt}\selectfont
+\tableofcontents
+\endgroup
+
+\newpage
+
+% ==================== 圖目錄頁 ====================
+\begin{center}
+    {\fontsize{16pt}{24pt}\selectfont\textbf{LIST OF FIGURES}}
+\end{center}
+\begingroup
+\fontsize{11pt}{16.5pt}\selectfont
+\phantomsection
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+\endgroup
+
+\newpage
+
+% ==================== 表目錄頁 ====================
+\begin{center}
+    {\fontsize{16pt}{24pt}\selectfont\textbf{LIST OF TABLES}}
+\end{center}
+\begingroup
+\fontsize{11pt}{16.5pt}\selectfont
+\phantomsection
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+\endgroup
+
+\newpage
+\pagenumbering{arabic} % 從摘要開始使用阿拉伯數字頁碼
+
+% ==================== 摘要 ====================
+\addemptytocentry{Abstract}
+\vspace*{0.9cm}
+\begin{center}
+    {\fontsize{16pt}{24pt}\selectfont\textbf{Abstract}}
+\end{center}
+
+\vspace{0.5cm}
+
+\begingroup
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+This report presents Fragment Archive, a peer to peer collaborative mystery system built for CS374 Network Programming. The system addresses two common limits in multiplayer deduction games: static clue files stored on disk and single server download bottlenecks. It combines dynamic case generation in memory, a layered transport path across LAN TCP, UDP NAT hole punching, and TCP relay fallback, and parallel 16~KiB piece sharing verified by SHA-256 digests.
+
+The report covers protocol framing, server concurrency, NAT traversal, reliable piece recovery, and browser interface integration. It also details our solutions to presentation review points, including adaptive TCP timeout estimation across connection phases, explicit cryptographic isolation for the case seed, structured testing, and a transparent breakdown of human and AI contributions.
+
+\vspace{0.5cm}
+\begin{flushleft}
+\textbf{Keywords:} Network Programming, Fragment Archive, P2P File Transfer, NAT Traversal, UDP Hole Punching, TCP Relay, SHA-256 Verification
+\end{flushleft}
+
+\endgroup
+
+\newpage
+
+% ==================== Chapter 1 Introduction ====================
+\section*{\centering Chapter 1 \hspace{0.5em} Introduction}
+\addcontentsline{toc}{section}{Chapter 1 Introduction}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{1.1 Project Background and Motivation}
+\addcontentsline{toc}{subsection}{1.1 Project Background and Motivation}
+
+Collaborative networked applications increasingly operate across mixed local networks and mobile hotspots. To support reliable clue sharing without a heavy central file server, this project introduces Fragment Archive. The system pairs a C socket core with a native browser case board for cooperative mystery solving.
+
+Traditional multiplayer deduction games rely on fixed clue packages stored on disk or central servers that distribute every file. Players can inspect static assets locally; a sudden host disconnect also stalls the entire session. Fragment Archive avoids both issues by generating each case dynamically in memory and distributing verified 16~KiB pieces across all peers.
+
+\subsection*{1.2 Requirements Analysis}
+\addcontentsline{toc}{subsection}{1.2 Requirements Analysis}
+
+\subsubsection*{1.2.1 Functional Requirements}
+\addcontentsline{toc}{subsubsection}{1.2.1 Functional Requirements}
+
+The system delivers core networking and collaborative gameplay features across distributed hosts. Required capabilities include dynamic case generation, room registration with public endpoint reflection, parallel 16~KiB piece transfer, and automatic switching among LAN TCP, UDP hole punching, and TCP relay paths.
+
+Beyond core transfer, the system supports offline LAN broadcast discovery and a browser case board. Each requirement maps directly to concrete protocol messages and verification cases documented in later chapters.
+
+\subsubsection*{1.2.2 Non Functional Requirements and Security Mechanisms}
+\addcontentsline{toc}{subsubsection}{1.2.2 Non Functional Requirements and Security Mechanisms}
+
+Non functional requirements govern concurrency, framing safety, privacy, and data integrity. All control and data messages share an 8~byte header inside a single nonblocking \texttt{select()} loop. Interface updates remain isolated from network I/O through a mutex snapshot and a 1~byte local wake pipe.
+
+Privacy and integrity rely on concrete algorithms rather than policy assumptions. The case seed comes from the operating system cryptographic random generator and stays strictly in volatile memory without entering disk storage or the manifest. Clue generation uses HMAC-SHA256. Every received 16~KiB piece and assembled file must pass SHA-256 verification before the interface unlocks any evidence.
+
+\subsection*{1.3 Gameplay Rules and End to End Workflow}
+\addcontentsline{toc}{subsection}{1.3 Gameplay Rules and End to End Workflow}
+
+Each session follows a clear sequence from room creation to final deduction. The host generates an in memory case and publishes a manifest containing piece and file SHA-256 hashes. Joining detectives register with the room tracker, select the fastest reachable transport path, and download missing pieces in parallel.
+
+Two fallback branches keep the session running under network failures. When the room tracker stops, a late peer on the same subnet locates the host through UDP broadcast discovery. If the host leaves after another peer finishes downloading, the remaining detectives continue sharing verified pieces directly until everyone unlocks the full case board.
+
+\subsection*{1.4 Environment, System Model, and Use Cases}
+\addcontentsline{toc}{subsection}{1.4 Environment, System Model, and Use Cases}
+
+The networking engine is written in C on Linux and WSL using POSIX sockets and OpenSSL libraries. A lightweight Python bridge forwards browser HTTP actions to the standard input of the C client and returns current state snapshots in JSON format.
+
+The system defines two user roles: the Host and Detective peers. The Host creates the room and synthesizes the case in memory; Detective peers join via the tracker or local broadcast, gather verified pieces from multiple sources, and submit final deductions.
+
+\newpage
+
+% ==================== Chapter 2 System Architecture and Protocol Design ====================
+\section*{\centering Chapter 2 \hspace{0.5em} System Architecture and Protocol Design}
+\addcontentsline{toc}{section}{Chapter 2 System Architecture and Protocol Design}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{2.1 Overall System Architecture}
+\addcontentsline{toc}{subsection}{2.1 Overall System Architecture}
+
+Fragment Archive consists of six decoupled modules: the Web Case Board, the Case Generator, Discovery and NAT Traversal, the Piece Transfer Engine, the 8~byte Framing and \texttt{select()} Core, and the Local Cache. Keeping transport logic separate from gameplay state lets each component evolve and undergo unit testing independently.
+
+Figure~\ref{fig:arch_placeholder} illustrates the overall architecture across clients, the room tracker, and the relay server. The placeholder image below preserves the exact figure formatting of this template and can be replaced directly with the final system diagram.
+
+% ==================== [EXAMPLE: FIGURE FORMAT FROM TEMPLATE] ====================
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,keepaspectratio]{2.2-1.png}
+    \caption{Placeholder figure preserving template styling (replace with Fragment Archive system architecture).}
+    \label{fig:arch_placeholder}
+\end{figure}
+
+\subsection*{2.2 Custom Application Protocol}
+\addcontentsline{toc}{subsection}{2.2 Custom Application Protocol}
+
+\subsubsection*{2.2.1 Framed Header Format and Byte Order}
+\addcontentsline{toc}{subsubsection}{2.2.1 Framed Header Format and Byte Order}
+
+TCP delivers a continuous byte stream with no built in message boundaries. Fragment Archive prepends a fixed 8~byte common header to every protocol message, encoding magic bytes, command type, flags, and payload length. Multi byte integers use network byte order via \texttt{htonl} and \texttt{ntohl} for consistent parsing across hosts.
+
+A stateful stream reader (\texttt{fa\_reader}) buffers partial arrivals and splits concatenated frames without blocking the event loop. This prevents sticky packet and half packet corruption under variable network congestion.
+
+\subsubsection*{2.2.2 Message Types and UDP Subpacketization}
+\addcontentsline{toc}{subsubsection}{2.2.2 Message Types and UDP Subpacketization}
+
+Protocol commands fall into control messages and data messages. Control frames handle room joining, roster updates, NAT probes, and bitfield exchange; data frames carry manifests, piece requests, and 16~KiB payloads.
+
+Over UDP paths, each 16~KiB piece is divided into subpackets of at most 1200~bytes. Keeping payloads below the standard 1500~byte Ethernet MTU avoids IP fragmentation and limits loss amplification on wireless links.
+
+\subsection*{2.3 Layered Path Selection and Signaling Flow}
+\addcontentsline{toc}{subsection}{2.3 Layered Path Selection and Signaling Flow}
+
+Fragment Archive applies a three layer path hierarchy to balance speed and reachability. Peers attempt direct LAN TCP transfer first when local addresses are reachable. They then move to bidirectional UDP hole punching using reflected public endpoints, and fall back to the TCP relay server if direct punching fails.
+
+Explicit signaling messages and fixed retry bounds drive each transition. Relay bandwidth is consumed only when direct paths fail, avoiding unnecessary central load.
+
+\subsection*{2.4 Key Design Trade Offs}
+\addcontentsline{toc}{subsection}{2.4 Key Design Trade Offs}
+
+Several practical trade offs shaped the final implementation. Binding a single unconnected UDP socket on port 37404 preserves the NAT port mapping observed by the tracker, allowing subsequent \texttt{sendto()} packets to traverse cone NAT gateways.
+
+Using one \texttt{select()} loop avoids heavy lock contention inside the network core. Local SHA-256 checks decouple data integrity from peer trust; corrupted packets from any source are discarded immediately.
+
+\newpage
+
+% ==================== Chapter 3 Network Layer and Server Architecture ====================
+\section*{\centering Chapter 3 \hspace{0.5em} Network Layer and Server Architecture}
+\addcontentsline{toc}{section}{Chapter 3 Network Layer and Server Architecture}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{3.1 Room Tracker and Concurrency Model}
+\addcontentsline{toc}{subsection}{3.1 Room Tracker and Concurrency Model}
+
+\subsubsection*{3.1.1 Iterative Blocking vs. \texttt{select()} Multiplexing}
+\addcontentsline{toc}{subsubsection}{3.1.1 Iterative Blocking vs. \texttt{select()} Multiplexing}
+
+The room tracker supports both an iterative blocking mode (\texttt{--iterative}) and a multiplexed \texttt{select()} loop on TCP port 37401. In iterative mode, a single stalled client prevents later peers from joining or receiving roster updates.
+
+With \texttt{select()} multiplexing, one process monitors the listening socket, active TCP clients, and the UDP reflection socket simultaneously. Nonblocking reads and per peer output buffers maintain steady response times under concurrent joins and abrupt disconnects.
+
+\subsubsection*{3.1.2 Public Endpoint Reflection and Member Management}
+\addcontentsline{toc}{subsubsection}{3.1.2 Public Endpoint Reflection and Member Management}
+
+Alongside TCP room management, the tracker listens on UDP port 37402 to reflect public client endpoints. Upon receiving a probe packet, the server reads the external IP address and port from \texttt{recvfrom()} and broadcasts that endpoint to room members.
+
+The tracker maintains active room rosters in memory and enforces the four peer capacity cap. Setting \texttt{SO\_REUSEADDR} on listening sockets enables rapid restarts without waiting for \texttt{TIME\_WAIT} sockets to expire.
+
+\subsection*{3.2 Relay Server and Fallback Forwarding}
+\addcontentsline{toc}{subsection}{3.2 Relay Server and Fallback Forwarding}
+
+Strict firewalls or symmetric NATs can block direct UDP hole punching. In those cases, clients route framed traffic through the TCP relay server on port 37405. The relay allocates 64~KB nonblocking forwarding buffers per connection, preventing a slow receiver from stalling other peers.
+
+Before forwarding any frame, the relay verifies that the declared source peer matches the registered socket identity. This stops peer impersonation inside shared rooms. Cumulative byte counters record exact relay traffic during experiments.
+
+\subsection*{3.3 Client NAT Traversal and Offline LAN Discovery}
+\addcontentsline{toc}{subsection}{3.3 Client NAT Traversal and Offline LAN Discovery}
+
+\subsubsection*{3.3.1 Single Socket UDP Hole Punching}
+\addcontentsline{toc}{subsubsection}{3.3.1 Single Socket UDP Hole Punching}
+
+Each client binds one UDP socket on port 37404 at startup and reuses it for tracker probes and peer punching. Because the socket stays unconnected, the local NAT keeps a stable external mapping while \texttt{sendto()} packets open reciprocal pinholes toward remote peers.
+
+Peers exchange periodic probe datagrams until bidirectional reachability succeeds or the retry limit expires. Once verified, both sides immediately begin bitfield and piece exchange over the punched UDP link.
+
+\subsubsection*{3.3.2 Offline LAN Broadcast Discovery and Flexible TCP Timeout Design}
+\addcontentsline{toc}{subsubsection}{3.3.2 Offline LAN Broadcast Discovery and Flexible TCP Timeout Design}
+
+When the room tracker stops, the host broadcasts announcement packets on UDP port 37404 across the local subnet. A newly launched peer catches the broadcast, dials the host over nonblocking TCP, fetches the manifest, and begins direct piece transfer without server assistance.
+
+The initial prototype applied a fixed 1.5~s timeout to this TCP dial. During presentation review, the instructor noted that TCP three way handshake (\texttt{SYN/SYN-ACK/ACK}), bulk data transfer, and four way teardown (\texttt{FIN/ACK}) exhibit different latency patterns. A rigid constant can abort slow links early or stall dead links too long. Adopting a flexible timeout modeled on RFC~6298~[2] adapts to measured round trip time ($\mathrm{SRTT}$) and variance ($\mathrm{RTTVAR}$), as shown in Equation~(1):
+
+% ==================== [EXAMPLE: EQUATION FORMAT FROM TEMPLATE] ====================
+\begin{equation}
+\mathrm{RTO} = \max\Bigl(\mathrm{RTO}_{\min},\ \min\bigl(\mathrm{RTO}_{\max},\ \mathrm{SRTT} + \max(G,\ 4\cdot\mathrm{RTTVAR})\bigr)\Bigr)
+\end{equation}
+\noindent In Equation~(1), $\mathrm{SRTT}$ is the smoothed round trip time, $\mathrm{RTTVAR}$ is the mean deviation, $G$ is clock granularity, and $[\mathrm{RTO}_{\min}, \mathrm{RTO}_{\max}]$ bounds the adaptive timer across handshake, transfer, and close phases.
+
+\newpage
+
+% ==================== Chapter 4 Reliable P2P File Transfer and Fault Recovery ====================
+\section*{\centering Chapter 4 \hspace{0.5em} Reliable P2P File Transfer and Fault Recovery}
+\addcontentsline{toc}{section}{Chapter 4 Reliable P2P File Transfer and Fault Recovery}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{4.1 Manifest Structure and 16 KiB Piece Chunking}
+\addcontentsline{toc}{subsection}{4.1 Manifest Structure and 16 KiB Piece Chunking}
+
+Every generated case produces two image clues and one text dossier, split into uniform 16~KiB pieces. The manifest stores file names, sizes, individual piece SHA-256 hashes, and complete file SHA-256 hashes, leaving out the secret case seed.
+
+Verified pieces are written to a local cache directory keyed by session identifier and file index. This structure supports accurate progress tracking and fast recovery after client restarts.
+
+\subsection*{4.2 Parallel Piece Scheduling and Cryptographic Verification}
+\addcontentsline{toc}{subsection}{4.2 Parallel Piece Scheduling and Cryptographic Verification}
+
+Connected peers exchange compact bitfields advertising their verified 16~KiB pieces. The transfer engine scans available peers and requests missing blocks from multiple sources in parallel, balancing bandwidth and reducing stalls when one peer slows down.
+
+Every arriving piece passes cryptographic validation before updating the local bitfield. Algorithm~\ref{alg:piece_verify} summarizes this two stage SHA-256 verification flow using the exact pseudocode layout of this template.
+
+% ==================== [EXAMPLE: ALGORITHM / CODE FORMAT FROM TEMPLATE] ====================
+\begin{algorithm}[H]
+\caption{Two stage SHA-256 piece and file verification pipeline for Fragment Archive}
+\label{alg:piece_verify}
+\footnotesize
+\begin{algorithmic}[1]
+\Statex \textbf{Input:} Session manifest $M$, local bitfield $B_{\mathrm{local}}$, received piece $(i, D_i)$
+\Statex \textbf{Output:} Updated bitfield $B_{\mathrm{local}}$, unlock flag $\mathrm{ready} \in \{\mathrm{true}, \mathrm{false}\}$
+
+\Statex \textbf{Stage 1: Piece level SHA-256 verification}
+\State $h_i \gets \mathrm{SHA256}(D_i)$ \Comment{compute 32 byte digest of received 16~KiB piece}
+\If{$h_i \neq M.\mathrm{piece\_hash}[i]$}
+    \State \mathrm{DiscardPiece}$(i)$ \Comment{reject corrupted or spoofed payload}
+    \State \Return $(B_{\mathrm{local}},\ \mathrm{false})$
+\EndIf
+
+\Statex \textbf{Stage 2: Cache commit and bitfield broadcast}
+\State \mathrm{WriteCache}$(M.\mathrm{session\_id},\ i,\ D_i)$
+\State $B_{\mathrm{local}}[i] \gets 1$
+\State \mathrm{BroadcastBitfield}$(B_{\mathrm{local}})$ \Comment{advertise verified piece to peers}
+
+\Statex \textbf{Stage 3: Complete file check before UI unlock}
+\If{$\forall j \in [0, N-1],\ B_{\mathrm{local}}[j] = 1$}
+    \State $H_{\mathrm{file}} \gets \mathrm{SHA256}(\mathrm{AssembleFile}(M.\mathrm{session\_id}))$
+    \If{$H_{\mathrm{file}} = M.\mathrm{file\_hash}$}
+        \State \Return $(B_{\mathrm{local}},\ \mathrm{true})$ \Comment{safe to unlock clue on Web Case Board}
+    \EndIf
+\EndIf
+\State \Return $(B_{\mathrm{local}},\ \mathrm{false})$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection*{4.3 Loss Recovery, Relay Fallback, and Peer Continuity}
+\addcontentsline{toc}{subsection}{4.3 Loss Recovery, Relay Fallback, and Peer Continuity}
+
+UDP offers no built in reliability. The transfer engine tracks pending subpacket timers and resends lost fragments automatically. After five consecutive timeouts on a UDP peer link, the client switches that transfer path to the TCP relay server to finish delivery.
+
+Piece level verification also supports two recovery scenarios. A restarted client scans its verified cache and fetches only missing blocks. If the host disconnects mid session, remaining peers continue exchanging verified pieces directly until every detective completes the dossier.
+
+\newpage
+
+% ==================== Chapter 5 Dynamic Case Generation and Frontend Interface ====================
+\section*{\centering Chapter 5 \hspace{0.5em} Dynamic Case Generation and Frontend Interface}
+\addcontentsline{toc}{section}{Chapter 5 Dynamic Case Generation and Frontend Interface}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{5.1 In Memory Seeded Case Generation and Privacy Boundary}
+\addcontentsline{toc}{subsection}{5.1 In Memory Seeded Case Generation and Privacy Boundary}
+
+Fragment Archive generates every case dynamically in host memory to eliminate static answer files on disk. At room creation, the host draws a high entropy seed from the operating system random source and expands it through HMAC-SHA256~[5]. This deterministic derivation constructs the culprit identity, timeline clues, two images, and one text report.
+
+The seed remains strictly inside volatile process memory and is cleared explicitly when the session ends. Only rendered clue pieces and their SHA-256 manifest digests cross the network, preventing players from recovering the answer from packet captures or local cache files.
+
+\subsection*{5.2 Native Web Case Board Architecture}
+\addcontentsline{toc}{subsection}{5.2 Native Web Case Board Architecture}
+
+The interface uses plain HTML, CSS, and vanilla JavaScript with no external frameworks. Four coordinated views organize gameplay: room lobby and connection state, piece transfer progress, unlocked clue inspection, and final voting.
+
+Evidence cards stay locked until the C core confirms complete file SHA-256 verification. Live badges display the active transport mode (LAN TCP, UDP P2P, or TCP Relay), keeping underlying network transitions visible during gameplay and evaluation.
+
+\subsection*{5.3 Browser Bridge and Thread Safe State Synchronization}
+\addcontentsline{toc}{subsection}{5.3 Browser Bridge and Thread Safe State Synchronization}
+
+A compact Python HTTP bridge separates browser interaction from POSIX socket code. Frontend requests arrive as local HTTP calls, convert into newline delimited commands on the C client standard input, and return JSON state snapshots to the browser.
+
+Inside the C client, a mutex guards shared UI state against concurrent access between the network loop and command parser. Each incoming command writes 1~byte to an internal wake pipe monitored by \texttt{select()}, triggering immediate handling with zero polling delay.
+
+\newpage
+
+% ==================== Chapter 6 Testing and Verification ====================
+\section*{\centering Chapter 6 \hspace{0.5em} Testing and Verification}
+\addcontentsline{toc}{section}{Chapter 6 Testing and Verification}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{6.1 Black Box Testing}
+\addcontentsline{toc}{subsection}{6.1 Black Box Testing}
+
+\subsubsection*{6.1.1 Equivalence Partitioning}
+\addcontentsline{toc}{subsubsection}{6.1.1 Equivalence Partitioning}
+
+Black box testing checks observable behavior without relying on internal source code. Equivalence partitioning divides key input domains (connection mode, piece source, room occupancy, and nickname format) into valid and invalid classes.
+
+Representative cases from each class confirm that valid sessions complete clue delivery cleanly. Invalid inputs return clear errors without crashing the tracker, relay, or client.
+
+\subsubsection*{6.1.2 Boundary Value Analysis}
+\addcontentsline{toc}{subsubsection}{6.1.2 Boundary Value Analysis}
+
+Boundary value analysis targets edge defects around fixed protocol limits. Test cases evaluate room capacity at 4 versus 5 peers, nickname length at 16 versus 17~bytes, and UDP punch retries at 4 versus 5 attempts before relay escalation.
+
+Executing each boundary case against live binaries verified exact threshold enforcement and predictable state transitions.
+
+\subsection*{6.2 White Box Testing}
+\addcontentsline{toc}{subsection}{6.2 White Box Testing}
+
+White box testing examines the internal decision logic of path selection. Six standard logic coverage criteria are applied: statement, decision, condition, decision and condition, multiple condition, and path coverage.
+
+Minimal test sets exercise every branch across LAN direct, UDP hole punching, relay fallback, and error paths. Execution traces match the expected routing specification in all cases.
+
+\subsection*{6.3 Automated Regression and Multi Host Validation}
+\addcontentsline{toc}{subsection}{6.3 Automated Regression and Multi Host Validation}
+
+An automated test suite verifies framing boundaries, manifest SHA-256 consistency, corrupted piece rejection, and restart resumption on each build. Running these checks after code edits prevented silent protocol regressions.
+
+Multi host tests across separate laptops and mobile hotspots validated practical NAT behavior beyond loopback. Logs and packet traces confirmed bidirectional UDP hole punching, clean TCP relay fallback, and uninterrupted peer continuation after host departure.
+
+\newpage
+
+% ==================== Chapter 7 Challenges, Reflection, and Future Work ====================
+\section*{\centering Chapter 7 \hspace{0.5em} Challenges, Reflection, and Future Work}
+\addcontentsline{toc}{section}{Chapter 7 Challenges, Reflection, and Future Work}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{7.1 Technical Challenges and Solutions}
+\addcontentsline{toc}{subsection}{7.1 Technical Challenges and Solutions}
+
+Building a cross host P2P system in C exposed several practical networking issues. Early versions suffered from NAT port drift across separate UDP sockets, TCP framing corruption under bursty loads, and unreachable virtual adapter addresses inside WSL.
+
+Consolidating UDP traffic onto one bound socket, introducing the stateful \texttt{fa\_reader} parser, and falling back to reflected endpoints resolved these failures. Review feedback on the fixed 1.5~s TCP timeout also guided the adaptive timeout analysis presented in Section~3.3.2.
+
+\subsection*{7.2 Limitations and Future Extensions}
+\addcontentsline{toc}{subsection}{7.2 Limitations and Future Extensions}
+
+Two main limitations remain in the current prototype. Under default WSL NAT mode, direct cross host LAN TCP links rely on mirrored networking or fall back to UDP and relay paths. In addition, the room tracker currently targets single room demonstrations.
+
+Future work includes automatic mirrored adapter detection, full runtime integration of adaptive RFC~6298 timers across TCP handshake and teardown phases, multi room tracker scaling, and richer deduction mechanics in the browser interface.
+
+\newpage
+
+% ==================== Chapter 8 Project Management, AI Usage, and Contribution ====================
+\section*{\centering Chapter 8 \hspace{0.5em} Project Management, AI Usage, and Contribution}
+\addcontentsline{toc}{section}{Chapter 8 Project Management, AI Usage, and Contribution}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+\subsection*{8.1 Version Control and Collaboration Workflow}
+\addcontentsline{toc}{subsection}{8.1 Version Control and Collaboration Workflow}
+
+Development ran on a shared Git repository using module branches and frozen binary protocol contracts. Locking the 8~byte header and manifest fields early allowed all four modules to proceed in parallel with minimal merge conflicts.
+
+Regular sync meetings and joint multi host test runs kept client, server, transfer, and interface modules aligned ahead of the final presentation.
+
+\subsection*{8.2 Team Responsibilities and Individual Contribution Ratio}
+\addcontentsline{toc}{subsection}{8.2 Team Responsibilities and Individual Contribution Ratio}
+
+Each member owned one core technical subsystem while sharing protocol design, cross host testing, and documentation duties. This structure balanced socket programming, server concurrency, cryptographic verification, and frontend work.
+
+Table~\ref{tab:team_contribution} summarizes each member's primary responsibilities and overall percentage contribution.
+
+% ==================== [EXAMPLE: TABLE FORMAT FROM TEMPLATE] ====================
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.50}
+    \begin{tabular}{llll}
+    \toprule
+    Member & Student ID & Primary Responsibilities & Contribution \\
+    \midrule
+    Liu Yukun   & 1230019503 & Client NAT traversal, LAN discovery, UI state \& wake pipe & TBD\% \\
+    Wang Aoran  & 1230015745 & Room tracker (\texttt{select()}), endpoint reflection, TCP relay & TBD\% \\
+    Peng Cheng  & 1230016859 & Framing protocol, parallel piece transfer, SHA-256 recovery & TBD\% \\
+    Chen Lingyu & 1230019420 & In memory case generator, 16~KiB manifest, Web Case Board & TBD\% \\
+    \midrule
+    \textbf{Total} & -- & \textbf{All modules, integration, testing, and documentation} & \textbf{100\%} \\
+    \bottomrule
+    \end{tabular}
+    \caption{Team responsibilities and individual contribution ratios.}
+    \label{tab:team_contribution}
+\end{table}
+
+\subsection*{8.3 AI Usage and Human Contribution Disclosure}
+\addcontentsline{toc}{subsection}{8.3 AI Usage and Human Contribution Disclosure}
+
+To maintain transparent academic reporting, the team separates human engineering work from AI assistance across every stage. Human members led architecture choices, protocol contracts, cross host debugging on physical laptops, hotspot NAT tests, and final verification.
+
+AI tools assisted with boilerplate scaffolding, boundary test drafting, LaTeX layout, and language polishing. Every generated snippet was reviewed, compiled, and tested by team members before integration; Table~\ref{tab:ai_human_ratio} lists the estimated split across stages.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.50}
+    \begin{tabular}{llll}
+    \toprule
+    Project Stage & Human Work & AI Work & Primary Human Verification \\
+    \midrule
+    Architecture \& Protocol Design & TBD\% & TBD\% & Protocol spec \& team review \\
+    Core C Implementation           & TBD\% & TBD\% & Compilation, Valgrind, socket tests \\
+    Web UI \& HTTP Bridge           & TBD\% & TBD\% & Full browser walkthrough \\
+    Testing \& Multi Host Validation & TBD\% & TBD\% & Live hotspot runs \& packet logs \\
+    Report Writing \& Formatting    & TBD\% & TBD\% & Technical fact check \& LaTeX build \\
+    \midrule
+    \textbf{Overall Project}        & \textbf{TBD\%} & \textbf{TBD\%} & \textbf{All deliverables verified by team} \\
+    \bottomrule
+    \end{tabular}
+    \caption{Breakdown of human effort versus AI assistance across project stages.}
+    \label{tab:ai_human_ratio}
+\end{table}
+
+\newpage
+
+% ==================== Acknowledgement ====================
+\addemptytocentry{Acknowledgement}
+\begin{flushleft}
+    {\fontsize{12pt}{18pt}\selectfont\textbf{Acknowledgement}}
+\end{flushleft}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+We thank our CS374 Network Programming instructor and teaching assistants for their guidance throughout the semester. Their presentation feedback on adaptive TCP timeouts and explicit cryptographic seed isolation directly strengthened the technical depth of this report.
+
+We also appreciate the steady collaboration among all members of Group D2 during cross host NAT debugging, automated testing, and documentation.
+
+\newpage
+
+% ==================== Reference ====================
+\addemptytocentry{Reference}
+
+\begin{flushleft}
+    {\fontsize{12pt}{18pt}\selectfont\textbf{Reference}}
+\end{flushleft}
+
+\fontsize{12pt}{18pt}\selectfont
+
+[1]\hspace{0.6em} W. R. Stevens, B. Fenner, and A. M. Rudoff, \textit{UNIX Network Programming, Volume 1: The Sockets Networking API}, 3rd ed. Boston, MA, USA: Addison-Wesley, 2004.
+
+[2]\hspace{0.6em} V. Paxson, M. Allman, J. Chu, and M. Sargent, ``Computing TCP's Retransmission Timer,'' RFC 6298, IETF, Jun. 2011.
+
+[3]\hspace{0.6em} B. Ford, P. Srisuresh, and D. Kegel, ``Peer-to-Peer Communication Across Network Address Translators,'' in \textit{Proc. USENIX Annual Technical Conference (ATC)}, Anaheim, CA, USA, 2005, pp. 179--192.
+
+[4]\hspace{0.6em} National Institute of Standards and Technology (NIST), ``Secure Hash Standard (SHS),'' FIPS PUB 180-4, Aug. 2015.
+
+[5]\hspace{0.6em} H. Krawczyk, M. Bellare, and R. Canetti, ``HMAC: Keyed-Hashing for Message Authentication,'' RFC 2104, IETF, Feb. 1997.
+
+\newpage
+
+% ==================== Appendix ====================
+\addemptytocentry{Appendix}
+\begin{flushleft}
+    {\fontsize{12pt}{18pt}\selectfont\textbf{Appendix}}
+\end{flushleft}
+
+\fontsize{12pt}{18pt}\selectfont
+\setlength{\parindent}{2em}
+
+The full source code, automated test scripts, and build instructions for Fragment Archive reside in the project GitHub repository. The final repository link will be inserted here prior to submission.
+
+Supplementary materials, including the repository directory tree, system port table (TCP~37401, UDP~37402, UDP~37404, TCP~37405), and raw multi host test logs, can be appended below as needed.
+
+\end{document}
